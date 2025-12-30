@@ -1,0 +1,31 @@
+<div class="setup-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Mock Interview Setup</mat-card-title>
+            <mat-card-subtitle>Configure your practice session</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="mt-4">
+            <form [formGroup]="setupForm">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Target Role</mat-label>
+                    <mat-select formControlName="role">
+                        <mat-option *ngFor="let role of roles" [value]="role">{{ role }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Difficulty Level</mat-label>
+                    <mat-select formControlName="difficulty">
+                        <mat-option *ngFor="let diff of difficulties" [value]="diff">{{ diff }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" class="full-width py-2" (click)="onStart()"
+                    [disabled]="setupForm.invalid">
+                    Start Interview Session
+                </button>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

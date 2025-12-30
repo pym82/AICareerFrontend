@@ -1,0 +1,52 @@
+<div class="room-container">
+  <div class="main-area">
+    <!-- AI Interviewer Area -->
+    <div class="ai-area">
+      <div class="status-overlay">
+        <span *ngIf="isRecording" class="recording-indicator">● REC</span>
+        <span style="margin-left: 10px;">AI Interviewer</span>
+      </div>
+
+      <div class="phase-badge">
+        Phase: <strong>{{ currentPhase }}</strong> | <span class="timer">{{ formatTime(timeLeft) }}</span>
+      </div>
+
+      <div class="ai-avatar" [ngClass]="{'speaking-anim': isAiSpeaking}">🤖</div>
+    </div>
+
+    <!-- User Area -->
+    <div class="user-area">
+      <div class="user-cam">
+        <video #userVideo autoplay playsinline muted></video>
+      </div>
+
+      <mat-card class="question-card">
+        <mat-card-header>
+          <mat-card-title>Question {{currentQuestionIndex + 1}}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ flatQuestionsList[currentQuestionIndex] }}</p>
+          <div *ngIf="isListening" class="listening-indicator">
+            <mat-icon style="vertical-align: middle;">mic</mat-icon> Listening...
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="controls-card">
+        <mat-card-actions align="end" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button mat-stroked-button color="primary" (click)="toggleScreenShare()">
+            <mat-icon>{{ screenSharing ? 'stop_screen_share' : 'screen_share' }}</mat-icon>
+            {{ screenSharing ? 'Stop Share' : 'Share Screen' }}
+          </button>
+
+          <button mat-raised-button color="accent" (click)="completeAnswer()" *ngIf="isListening">
+            <mat-icon>check_circle</mat-icon> Done Speaking
+          </button>
+
+          <button mat-stroked-button (click)="nextQuestion()" *ngIf="!isListening">
+            {{ currentQuestionIndex < flatQuestionsList.length - 1 ? 'Skip / Next' : 'Finish Interview' }} </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

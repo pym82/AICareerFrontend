@@ -1,0 +1,17 @@
+<mat-toolbar class="navbar">
+  <button mat-icon-button (click)="drawer.toggle()" *ngIf="drawer">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>AI Career Copilot</span>
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="!authService.currentUser()">
+    <button mat-button routerLink="/login">Login</button>
+    <button mat-raised-button color="primary" routerLink="/register">Get Started</button>
+  </ng-container>
+
+  <ng-container *ngIf="authService.currentUser()">
+    <span class="me-3">Hello, {{ authService.currentUser()?.name }}</span>
+    <button mat-stroked-button color="warn" (click)="authService.logout()">Logout</button>
+  </ng-container>
+</mat-toolbar>

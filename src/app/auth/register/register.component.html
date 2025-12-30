@@ -1,0 +1,54 @@
+<div class="register-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Create Account</mat-card-title>
+            <mat-card-subtitle>Join AI Career Copilot</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <form [formGroup]="registerForm" class="mt-3">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput formControlName="name" placeholder="John Doe">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email</mat-label>
+                    <input matInput formControlName="email" type="email" placeholder="john@example.com">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Mobile</mat-label>
+                    <input matInput formControlName="mobile" type="tel" placeholder="9876543210">
+                </mat-form-field>
+
+                <div class="row">
+                    <div class="col-6">
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Age</mat-label>
+                            <input matInput formControlName="age" type="number">
+                        </mat-form-field>
+                    </div>
+                    <div class="col-6">
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Gender</mat-label>
+                            <mat-select formControlName="gender">
+                                <mat-option value="Male">Male</mat-option>
+                                <mat-option value="Female">Female</mat-option>
+                                <mat-option value="Other">Other</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <button mat-raised-button color="primary" class="full-width mt-2" (click)="onRegister()"
+                    [disabled]="registerForm.invalid || isLoading">
+                    {{ isLoading ? 'Creating Account...' : 'Register' }}
+                </button>
+
+                <div class="text-center mt-3">
+                    <small>Already have an account? <a routerLink="/login">Login</a></small>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

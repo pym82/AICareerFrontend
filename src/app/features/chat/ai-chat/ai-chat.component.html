@@ -1,0 +1,38 @@
+<div class="chat-container">
+    <mat-card class="chat-window">
+        <mat-card-header class="border-bottom pb-2">
+            <div class="d-flex align-items-center w-100 justify-content-between">
+                <mat-card-title>AI Assistant</mat-card-title>
+                <mat-form-field appearance="outline" style="width: 200px; font-size: 14px; margin-bottom: -15px;">
+                    <mat-label>Select Agent</mat-label>
+                    <mat-select [(value)]="selectedAgent">
+                        <mat-option *ngFor="let agent of agents" [value]="agent">{{ agent }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </mat-card-header>
+
+        <div class="messages-area">
+            <div class="message" *ngFor="let msg of messages()" [ngClass]="msg.sender">
+                <div class="avatar">
+                    <mat-icon>{{ msg.sender === 'user' ? 'person' : 'smart_toy' }}</mat-icon>
+                </div>
+                <div class="bubble shadow-sm">
+                    {{ msg.text }}
+                </div>
+            </div>
+        </div>
+
+        <div class="p-3 border-top bg-white">
+            <div class="d-flex gap-2">
+                <mat-form-field appearance="outline" class="w-100 no-bottom-space">
+                    <input matInput placeholder="Type a message..." [(ngModel)]="messageInput"
+                        (keyup.enter)="sendMessage()">
+                </mat-form-field>
+                <button mat-icon-button color="primary" (click)="sendMessage()" [disabled]="!messageInput.trim()">
+                    <mat-icon>send</mat-icon>
+                </button>
+            </div>
+        </div>
+    </mat-card>
+</div>

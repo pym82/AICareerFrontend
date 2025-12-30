@@ -1,0 +1,70 @@
+{
+    "users": [
+        {
+            "id": "1",
+            "mobile": "1234567890",
+            "email": "user@example.com",
+            "name": "Jane Doe",
+            "profile": {
+                "age": 25,
+                "gender": "Female",
+                "domain": "IT",
+                "language": "English"
+            }
+        }
+    ],
+    "activities": [
+        {
+            "id": 1,
+            "type": "resume",
+            "title": "Resume Analyzed",
+            "date": "2024-12-28",
+            "score": 85
+        },
+        {
+            "id": 2,
+            "type": "interview",
+            "title": "Mock Interview: Frontend",
+            "date": "2024-12-27",
+            "score": 72
+        },
+        {
+            "id": 3,
+            "type": "chat",
+            "title": "Career Coaching Session",
+            "date": "2024-12-26",
+            "score": null
+        }
+    ],
+    "resumes": [
+        {
+            "id": 1,
+            "filename": "resume_jane_doe.pdf",
+            "uploadedAt": "2024-12-28",
+            "score": 85,
+            "feedback": [
+                "Good formatting",
+                "Add more quantifiable achievements"
+            ]
+        }
+    ],
+    "interviews": [
+        {
+            "id": 1,
+            "role": "Frontend Developer",
+            "date": "2024-12-27",
+            "score": 72,
+            "feedback": "Good technical knowledge, improve communication."
+        }
+    ],
+    "chat_history": [
+        {
+            "sender": "user",
+            "message": "How do I prepare for a React interview?"
+        },
+        {
+            "sender": "bot",
+            "message": "Focus on hooks, context API, and performance optimization."
+        }
+    ]
+}

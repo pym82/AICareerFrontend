@@ -1,0 +1,35 @@
+<mat-nav-list>
+    <!-- Admin sees Admin Dashboard, User sees User Dashboard (hidden from sidebar if purely strictly following request, but useful to have) -->
+    <!-- User said: "in user dashboard only we need to show Mock interview and AI Chat".
+         This implies hiding the Dashboard link for users OR making the Dashboard link THE Mock Interview link?
+         I will keep Dashboard link but point it correctly, and HIDE it if strictly requested.
+         Actually, let's HIDE Dashboard link for Candidates if they want minimal UI, 
+         BUT they need a home. PROBABLY they want to see "Dashboard" but only specific CARDS on it.
+         HOWEVER, for the SIDEBAR, I will hide Resume/Settings for Candidates.
+         I'll also keep "Dashboard" visible for everyone, but route correctly.
+    -->
+    <a mat-list-item [routerLink]="dashboardLink" routerLinkActive="active-link" *ngIf="isAdmin">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <div matListItemTitle>Dashboard</div>
+    </a>
+
+    <a mat-list-item routerLink="/resume" routerLinkActive="active-link" *ngIf="isAdmin">
+        <mat-icon matListItemIcon>description</mat-icon>
+        <div matListItemTitle>Resume Analysis</div>
+    </a>
+
+    <a mat-list-item routerLink="/interview/setup" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>video_camera_front</mat-icon>
+        <div matListItemTitle>Mock Interview</div>
+    </a>
+
+    <a mat-list-item routerLink="/chat" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>chat</mat-icon>
+        <div matListItemTitle>AI Chat</div>
+    </a>
+
+    <a mat-list-item routerLink="/settings" routerLinkActive="active-link" *ngIf="isAdmin">
+        <mat-icon matListItemIcon>settings</mat-icon>
+        <div matListItemTitle>Settings</div>
+    </a>
+</mat-nav-list>

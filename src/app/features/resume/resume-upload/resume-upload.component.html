@@ -1,0 +1,20 @@
+<div class="upload-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Resume Analysis</mat-card-title>
+            <mat-card-subtitle>Upload your resume to get AI-powered feedback</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="drop-zone" (click)="fileInput.click()">
+                <input #fileInput type="file" hidden (change)="onFileSelected($event)" accept=".pdf,.docx">
+                <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                <p>Drag & Drop or Click to Upload Resume</p>
+                <small class="text-muted">Supports PDF, DOCX</small>
+            </div>
+
+            <mat-progress-bar *ngIf="isUploading" mode="indeterminate"></mat-progress-bar>
+            <p *ngIf="isUploading" class="mt-2 text-muted">Analyzing your resume...</p>
+        </mat-card-content>
+    </mat-card>
+</div>
